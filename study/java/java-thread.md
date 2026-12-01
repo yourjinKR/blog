@@ -27,9 +27,46 @@ OS는 가상 메모리를 프로세스에게 할당한다.
 스레드는 프로세스에 비해 메모리를 작게 점유한다.  
 그래서 스레드를 경량 프로세스라고 부르기도 한다.  
 
+## 자바의 스레드
+
+- Java의 Thread는 OS [[thread|Thread]]를 Wrapping한 것이다.  
+- Java 애플리케이션에서 Thread를 사용하면 실제로는 OS Thread를 사용한 것이다.  
+- OS Thread는 생성 갯수가 제한적이고 생성, 유지하는 비용이 비싸다.  
+- 이 때문에 애플리케이션에서는 플랫폼 스레드를 효율적으로 사용하기 위해 [[Thread Pool]]를 사용했다.  
+
+```mermaid
+flowchart LR
+    subgraph JVM["JVM"]
+        direction LR
+
+        APP["Application"]
+
+        subgraph POOL["Thread Pool"]
+            direction TB
+            PT1["Platform Thread"]
+            PT2["Platform Thread"]
+            PT3["Platform Thread"]
+        end
+
+        APP --- POOL
+    end
+
+    subgraph OS["OS"]
+        direction TB
+        OT1["OS Thread"]
+        OT2["OS Thread"]
+        OT3["OS Thread"]
+    end
+
+    PT1 --- OT1
+    PT2 --- OT2
+    PT3 --- OT3
+```
+
 # 스레드 생성
 
 자바에서 스레드를 생성하는 방법은 2가지
+
 - `Runnable` 인터페이스
 - `Thread` 클래스
 
