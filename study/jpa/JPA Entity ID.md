@@ -2,6 +2,8 @@
 date: 2026-11-04
 tags:
   - JPA
+aliases:
+  - 엔티티 식별자
 ---
 ## JPA Entity ID 할당 방식
 
