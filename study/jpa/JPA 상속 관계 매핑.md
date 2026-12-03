@@ -75,7 +75,25 @@ public class ChattingRequiredAlarm extends Alarm{
 }
 ```
 
-## 예시 코드 – 알람
+## 예시 코드 – 조인 전략을 활용한 알람 엔티티 정규화
+
+요구사항에 알림이 존재하고 다양한 도메인에 대한 알림이 있다고 가정한다.
+
+```java
+private void actionAlarm(Alarm alarm) {  
+    switch (alarm.getType()) {  
+        case DEFAULT -> doSomething1();  
+        case ROOM_MATCHING -> doSomething2();  
+        case ROOMMATE_CALENDAR -> doSomething3();  
+        case CHATTING_REQUIRED -> doSomething4();  
+        // 계속 추가..?  
+    }  
+}
+```
+
+만약 새로운 도메인이 나오고 해당 도메인에 관련된 알림 또한 필요하다는 요구사항이 추가된다면 알람을 담당하는 기존의 DB 혹은 애플리케이션 레벨에서 수정 작업이 필요할 수 있다. 
+
+이를 대비하여 아래와 같이 상속 관계 매핑을 활용한다면 기존 코드 수정 없이 확장성 있는 구조로 변경할 수 있다.  
 
 `ChattingRequiredAlarm` – 알람 부모 엔티티
 

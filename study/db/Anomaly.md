@@ -122,7 +122,7 @@ sequenceDiagram
 
 ### Lost Update
 
-한 트랜잭션의 수정 결과가 다른 트랜잭션의 수정에 의해 덮어씌워져 사라지는 현상이다.  
+**Lost Update(갱신 소실)** 이란 한 트랜잭션의 수정 결과가 다른 트랜잭션의 수정에 의해 덮어씌워져 사라지는 현상이다.
 
 ```mermaid
 sequenceDiagram
