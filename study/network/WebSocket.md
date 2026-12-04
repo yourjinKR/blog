@@ -103,6 +103,12 @@ WebSocket은 연결 수립 뿐만 아니라 연결이 유지되는 동안 서버
 ### 연결 유지 비용
 
 WebSocket은 연결을 수립한 이후 클라이언트가 연결을 종료하기 전까지 연결을 유지한다.  
+그 과정에서 아래와 같은 리소스가 발생한다.  
+
+- 메모리
+- File Descriptor
+- Heartbeat
+- Reconnection Storm
 
 #### 메모리 사용
 
