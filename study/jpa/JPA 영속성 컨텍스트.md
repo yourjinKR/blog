@@ -52,7 +52,7 @@ flowchart LR
  - [[JPA 동일성 보장|동일성 보장]]
  - [[JPA 쓰기 지연|쓰기 지연]] (transactional write-behind)
  - [[JPA 변경 감지|변경 감지]](Dirty Checking)
- - [[JPA 지연 로딩|지연 로딩]](Lazy Loading)
+ - [[JPA 로딩 방식|지연 로딩]](Lazy Loading)
 
 ## 엔티티 생명주기
 

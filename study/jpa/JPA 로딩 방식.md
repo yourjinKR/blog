@@ -6,10 +6,15 @@ aliases:
   - 지연 로딩
   - Lazy Loading
 ---
+엔티티를 조회할 때 연관된 엔티티 데이터를 언제 DB에서 가져올지 결정하는 방식을 말한다.  
+
+- `LAZY`: 지연 로딩
+- `EAGER`: 즉시 로딩
+
 ## 지연 로딩
 
 - 실제로 필요할 때까지 엔티티를 로딩하지 않는 방식이다.  
-- 엔티티를 조회할 때, 연관 관계를 가지는 엔티티는 JPA 프록시 객체로 대체된다.  
+- 엔티티를 조회할 때, 연관 관계를 가지는 엔티티는 [[JPA Proxy|JPA 프록시]] 객체로 대체된다.  
 - 연관된 엔티티가 실제로 접근될 때 DB에서 조회하게 된다. 
 - 관 관계에서 ~ToMany의 경우 디폴트가 Lazy이다.  
 
@@ -17,6 +22,19 @@ aliases:
 @ManyToOne(fetch = FetchType.LAZY)
 private Team team;
 ```
+
+## 즉시 로딩
+
+- 연관된 엔티티를 모두 한번에 가져오는 방식이다.   
+- 두 엔티티가 항상 동시에 사용되는 경우이다.  
+- ManyToOne, OneToOne는 디폴트가 EAGER이다.  
+- 즉시로딩은 JPQL에서 [[JPA N+1 문제|N+1 문제]]를 일으킨다.    
+
+```java
+@ManyToOne(fetch = FetchType.EAGER)
+private Team team;
+```
+
 
 ## 출처 및 참고자료
 
