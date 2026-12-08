@@ -49,9 +49,11 @@ private User user;
 그러나 프록시 객체를 사용할 경우에 실제 데이터가 필요하기에 데이터 사용 시점에 조회 쿼리가 발생한다.  
 
 지연 로딩에서는 아래 2가지 방법을 해결 가능하다.  
+
 #### fetch join
 
 fetch join은 연관관계에 있는 엔티티를 한번에 즉시로딩하는 구문이다.  
+내부 조인([[SQL Join#Inner Join|Inner Join]])을 사용한다.  
 
 ```java
 @Query("select distinct u from User u left join fetch u.articles")
@@ -61,6 +63,7 @@ List<User> findAllJPQLFetch();
 #### @EntityGraph
 
 jpql에서 fetch join을 하게 된다면 하드코딩을 하게 된다는 단점이 있습니다. 이를 최소화하고 싶다면 `@EntityGraph`를 사용할 수 있다.  
+외부 조인([[SQL Join#Outer Join|Outer Join]])을 사용한다.  
 
 ```java
 @EntityGraph(attributePaths = {"articles"}, type = EntityGraphType.FETCH)
