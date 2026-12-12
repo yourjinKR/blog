@@ -30,8 +30,9 @@ team.getMember().getFirst(); // Member에 대한 SQL 발생
 
 ### 즉시 로딩
 
-- 로딩 전략을 즉시 로딩으로 설정 후 `findAll()` 실행하면 N+1 문제 발생
-- JPQL은 글로벌 패치 전략을 고려하지 않고 쿼리를 실행함 (`findAll()`은 JPQL로 구현)
+- 로딩 전략을 즉시 로딩(`FetchType.EAGER`)으로 설정한 경우에도 N+1 문제가 발생할 수 있다.
+- JPQL이나 Criteria API를 통해 엔티티를 조회할 때, 즉시 로딩 대상인 연관 엔티티가 함께 조회되지 않았다면 추가 SELECT 쿼리가 실행될 수 있다.
+- 이 과정에서 각 엔티티의 연관 데이터를 개별적으로 조회하면 N+1 문제가 발생한다.
 
 ```java
 // User.java
@@ -45,15 +46,18 @@ private User user;
 
 ### 지연 로딩
 
-글로벌 패치 전략을 지연로딩으로 하고 `findAll()`을 실행하면 N+1 문제가 발생하지 않는다.  
-그러나 프록시 객체를 사용할 경우에 실제 데이터가 필요하기에 데이터 사용 시점에 조회 쿼리가 발생한다.  
+로딩 전략을 지연 로딩(`FetchType.LAZY`)으로 설정하면 일반적으로 연관 엔티티의 조회를 실제 데이터가 필요한 시점까지 지연시킨다.
 
-지연 로딩에서는 아래 2가지 방법을 해결 가능하다.  
+그러나 조회된 엔티티 목록을 순회하며 각각의 초기화되지 않은 연관 데이터에 접근하는 경우, 추가 SELECT 쿼리가 반복적으로 실행되어 N+1 문제가 발생할 수 있다.
 
-#### fetch join
+이를 방지하기 위한 대표적인 방법으로 Fetch Join과 EntityGraph가 있다.
 
-fetch join은 연관관계에 있는 엔티티를 한번에 즉시로딩하는 구문이다.  
-내부 조인([[SQL Join#Inner Join|Inner Join]])을 사용한다.  
+#### Fetch Join
+
+Fetch Join은 연관관계에 있는 엔티티를 하나의 쿼리로 함께 조회하고 초기화하는 JPQL 구문이다.
+
+- `INNER JOIN FETCH`: 연관 데이터가 존재하는 엔티티만 조회한다.
+- `LEFT JOIN FETCH`: 연관 데이터가 존재하지 않더라도 루트 엔티티를 조회한다.
 
 ```java
 @Query("select distinct u from User u left join fetch u.articles")
@@ -62,12 +66,15 @@ List<User> findAllJPQLFetch();
 
 #### @EntityGraph
 
-jpql에서 fetch join을 하게 된다면 하드코딩을 하게 된다는 단점이 있습니다. 이를 최소화하고 싶다면 `@EntityGraph`를 사용할 수 있다.  
-외부 조인([[SQL Join#Outer Join|Outer Join]])을 사용한다.  
+JPQL에서 Fetch Join을 사용하면 조회 쿼리에 연관 엔티티의 로딩 방식까지 직접 명시해야 한다.  
+
+`@EntityGraph`를 사용하면 조회 쿼리와 연관 엔티티의 로딩 전략을 분리할 수 있다.  
+
+함께 로딩할 속성과 연관관계를 선언하는 방식이며, 실제 SQL의 조인 유형은 JPA 구현체, 엔티티 매핑 및 조회 쿼리 등에 따라 달라질 수 있다.
 
 ```java
 @EntityGraph(attributePaths = {"articles"}, type = EntityGraphType.FETCH)
-@Query("select distinct u from User u left join u.articles")
+@Query("select u from User u")
 List<User> findAllEntityGraph();
 ```
 
